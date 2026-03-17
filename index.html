@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  </style>
+  <link rel="stylesheet" href="./Cbt.css">
+</head>
+<body>
+<div class="card">
+
+  <!-- SCREEN 1: START -->
+  <div id="start-screen" class="screen active">
+    <h1>Quiz App</h1>
+    <p class="subtitle">20 questions · 10 minutes · Multiple choice</p>
+
+    <div class="high-score-box">
+      High Score: <strong id="display-high-score">0</strong> / 20
+    </div>
+
+    <label for="difficulty">Difficulty</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- SCREEN 2: QUIZ -->
+  <div id="quiz-screen" class="screen">
+
+    <!-- Header: title + timer -->
+    <div class="quiz-header">
+      <span class="quiz-title">Quiz App</span>
+      <span class="timer" id="timer">10:00</span>
+    </div>
+
+    <!-- Progress dots (one per question, clickable) -->
+    <div class="question-counter" id="question-counter">Question 1 of 20</div>
+    <div class="dots-row" id="dots-row"></div>
+
+    <!-- Skipped badge (shown only if this question was skipped before) -->
+    <span class="skipped-badge" id="skipped-badge" style="display:none">Skipped — come back to answer</span>
+
+    <!-- Question -->
+    <div class="question-number" id="question-number">Question 1</div>
+    <p class="question-text" id="question-text"></p>
+
+    <!-- Answer options -->
+    <div class="options" id="options-container"></div>
+
+    <!-- Navigation: Back | Skip | Next -->
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="back-btn"  onclick="goBack()">← Back</button>
+      <button class="btn btn-ghost" id="next-btn"  onclick="goNext()">Next →</button>
+    </div>
+
+    <!-- Unanswered note + Submit -->
+    <div class="unanswered-note" id="unanswered-note"></div>
+    <div class="submit-row">
+      <button class="btn btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+    </div>
+
+  </div>
+
+  <!-- SCREEN 3: RESULTS-->
+  <div id="result-screen" class="screen">
+    <div class="result-icon" id="result-icon">🎉</div>
+    <h2 id="result-title">Well Done!</h2>
+    <p class="result-message" id="result-message"></p>
+
+    <div class="result-stats">
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="final-score">0/20</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Time Used</div>
+        <div class="stat-value" id="time-used">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Skipped</div>
+        <div class="stat-value" id="skipped-count">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">High Score</div>
+        <div class="stat-value" id="final-high-score">0</div>
+      </div>
+    </div>
+
+    <div id="new-record" style="display:none">
+      <span class="new-record">🏆 New High Score!</span>
+    </div>
+
+    <button class="btn btn-primary" onclick="restartQuiz()">Play Again</button>
+    <button class="btn btn-restart" onclick="goHome()">Change Difficulty</button>
+  </div>
+
+</div>
+
+<script src="./Cbt.js">
+</script>
+</body>
+</html>
